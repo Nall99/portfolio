@@ -1,6 +1,6 @@
 @if (!win().isMinimized) {
   <div
-    class="absolute flex flex-col overflow-hidden rounded-lg border border-black/70 bg-window-bg shadow-2xl transition-all duration-150 ease-out"
+    class="portfolio-window absolute flex flex-col overflow-hidden rounded-lg border border-black/70 bg-window-bg shadow-2xl transition-all duration-150 ease-out"
     [class.opacity-0]="!mounted()"
     [class.scale-95]="!mounted()"
     [class.opacity-100]="mounted()"
@@ -10,14 +10,17 @@
     [style.width]="win().size.width + 'px'"
     [style.height]="win().size.height + 'px'"
     [style.z-index]="win().zIndex"
-    (mousedown)="onFocus()"
+    (pointerdown)="onFocus()"
+    (focusin)="onFocus()"
+    role="region"
+    [attr.aria-label]="win().title"
     cdkDrag
     cdkDragBoundary=".desktop-surface"
     [cdkDragFreeDragPosition]="win().position"
     (cdkDragEnded)="onDragEnded($event)"
   >
     <div
-      class="flex h-8 flex-none cursor-move items-center justify-between px-2 bg-gradient-to-b"
+      class="window-titlebar flex h-8 flex-none cursor-move items-center justify-between px-2 bg-gradient-to-b"
       [class.from-title-active-1]="isActive()"
       [class.to-title-active-2]="isActive()"
       [class.from-title-inactive-1]="!isActive()"
@@ -31,16 +34,22 @@
       <div class="flex gap-1">
         <button
           class="h-5 w-5 rounded border border-white/20 bg-white/10 text-[11px] text-white hover:bg-white/20"
+          aria-label="Minimizar janela"
           (click)="minimize($event)"
-        >—</button>
+        >
+          —
+        </button>
         <button
           class="h-5 w-5 rounded border border-red-900/40 bg-white/10 text-[11px] text-white hover:bg-red-600"
+          aria-label="Fechar janela"
           (click)="close($event)"
-        >✕</button>
+        >
+          ✕
+        </button>
       </div>
     </div>
 
-    <div class="flex-1 overflow-auto p-4 text-sm text-gray-800">
+    <div class="window-content flex-1 overflow-auto p-4 text-sm text-gray-800">
       <ng-content></ng-content>
     </div>
   </div>

@@ -11,11 +11,21 @@ import { Curriculo } from '../windows/curriculo/curriculo';
 import { RedesSociais } from '../windows/redes-sociais/redes-sociais';
 import { GaleriaModal } from '../shared/galeria-modal/galeria-modal';
 
-
 @Component({
   selector: 'app-desktop',
-  imports: [Icon, Window, Taskbar, SobreMim, Projetos, Contato, Curriculo, RedesSociais, GaleriaModal],
+  imports: [
+    Icon,
+    Window,
+    Taskbar,
+    SobreMim,
+    Projetos,
+    Contato,
+    Curriculo,
+    RedesSociais,
+    GaleriaModal,
+  ],
   templateUrl: './desktop.html',
+  styleUrl: './desktop.css',
 })
 export class Desktop {
   protected windowService = inject(WindowService);

@@ -1,0 +1,29 @@
+.project-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 16px;
+}
+.project-card {
+  border-color: #dce3da;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px #17261d04;
+}
+.project-card > div {
+  padding: 16px;
+}
+.project-card h4 {
+  font-size: 15px;
+  letter-spacing: -0.3px;
+}
+.project-card p {
+  font-size: 12px;
+  line-height: 1.7;
+}
+.project-card a {
+  display: inline-flex;
+  padding: 8px 0 0;
+  color: #35694c;
+  font-size: 12px;
+}
+.project-card button:focus-visible {
+  outline-offset: -4px;
+}

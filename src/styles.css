@@ -1,5 +1,5 @@
 /* src/styles.css */
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   --color-bg-top: #0b1020;
@@ -15,7 +15,7 @@
   --color-start-1: #1f7a63;
   --color-start-2: #0e4f3f;
 
-  --font-ui: "Segoe UI", Tahoma, Verdana, sans-serif;
+  --font-ui: 'Segoe UI', Tahoma, Verdana, sans-serif;
 
   --color-window-bg: #e9ecf5;
   --color-title-inactive-1: #20233a;
@@ -23,11 +23,55 @@
 }
 
 @keyframes loadbar {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(280%); }
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(280%);
+  }
 }
-
 
 :root {
   --taskbar-h: clamp(3.25rem, 6vh, 5rem); /* 52px até 80px */
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: var(--font-ui);
+  background: #10191e;
+}
+* {
+  box-sizing: border-box;
+}
+button,
+a,
+input,
+textarea {
+  touch-action: manipulation;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #88b68b;
+  outline-offset: 4px;
+}
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #568c70;
+  outline-offset: 2px;
+}
+::selection {
+  background: #bfdcaa;
+  color: #15251d;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

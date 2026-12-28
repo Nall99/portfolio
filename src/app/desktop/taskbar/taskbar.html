@@ -1,7 +1,7 @@
 <!-- Menu Iniciar -->
 @if (isStartOpen()) {
   <div
-    class="fixed left-0 z-[200] w-[clamp(240px,20vw,340px)] overflow-hidden rounded-t-md border border-taskbar-border bg-[#151a30] shadow-2xl"
+    class="start-menu fixed left-0 z-[200] w-[clamp(240px,20vw,340px)] overflow-hidden rounded-t-md border border-taskbar-border bg-[#151a30] shadow-2xl"
     [style.bottom]="'var(--taskbar-h)'"
   >
     <div
@@ -17,14 +17,18 @@
 
     <ul class="p-2">
       @for (win of windowService.windows(); track win.id) {
-        <li
-          class="flex cursor-pointer items-center gap-2.5 rounded px-2.5 py-2 text-[clamp(11px,1vw,14px)] text-white/85 hover:bg-accent/15 hover:text-white"
-          (click)="onMenuItemClick(win.id)"
-        >
-          <span class="h-[clamp(1.125rem,1.6vw,1.5rem)] w-[clamp(1.125rem,1.6vw,1.5rem)] flex-none"
-            ><app-icon-glyph [key]="win.icon"
-          /></span>
-          {{ win.title }}
+        <li>
+          <button
+            type="button"
+            class="flex cursor-pointer items-center gap-2.5 rounded px-2.5 py-2 text-[clamp(11px,1vw,14px)] text-white/85 hover:bg-accent/15 hover:text-white"
+            (click)="onMenuItemClick(win.id)"
+          >
+            <span
+              class="h-[clamp(1.125rem,1.6vw,1.5rem)] w-[clamp(1.125rem,1.6vw,1.5rem)] flex-none"
+              ><app-icon-glyph [key]="win.icon"
+            /></span>
+            {{ win.title }}
+          </button>
         </li>
       }
     </ul>
@@ -33,11 +37,13 @@
 
 <!-- Taskbar -->
 <div
-  class="fixed inset-x-0 bottom-0 z-[100] flex items-stretch border-t border-taskbar-border bg-gradient-to-b from-taskbar-2 to-taskbar-1 shadow-[0_-2px_12px_rgba(0,0,0,.4)]"
+  class="workspace-dock fixed inset-x-0 bottom-0 z-[100] flex items-stretch border-t border-taskbar-border bg-gradient-to-b from-taskbar-2 to-taskbar-1 shadow-[0_-2px_12px_rgba(0,0,0,.4)]"
   [style.height]="'var(--taskbar-h)'"
 >
   <button
     class="flex items-center gap-2 border-r cursor-pointer border-black/40 bg-gradient-to-b from-start-1 to-start-2 px-[clamp(0.625rem,1.2vw,1.25rem)] font-extrabold italic text-white text-[clamp(13px,1.2vw,17px)] hover:brightness-110"
+    [attr.aria-expanded]="isStartOpen()"
+    aria-label="Abrir menu"
     (click)="toggleStart()"
   >
     <span
@@ -46,7 +52,7 @@
       <span class="bg-accent"></span><span class="bg-[#8a7dfa]"></span>
       <span class="bg-[#f6c94e]"></span><span class="bg-[#f4685e]"></span>
     </span>
-    start
+    <span class="start-label">Explorer</span>
   </button>
 
   <div class="flex flex-1 items-center gap-0.4 overflow-x-auto">
@@ -67,25 +73,40 @@
     }
   </div>
 
-  <div class="flex items-center gap-2.5 border-l border-white/5 px-[clamp(0.625rem,1.2vw,1.25rem)] text-[clamp(11px,0.95vw,14px)] text-white/80">
-  <button
-  type="button"
-  (click)="sound.alternar()"
-  [attr.aria-label]="sound.habilitado() ? 'Silenciar sons' : 'Ativar sons'"
-  class="flex cursor-pointer h-[clamp(2.25rem,4vh,3.25rem)] w-[clamp(2.25rem,4vh,3.25rem)] items-center justify-center rounded hover:bg-white/10"
->
-  @if (sound.habilitado()) {
-    <svg viewBox="0 0 24 24" class="h-[clamp(1.5rem,2.6vh,2.25rem)] w-[clamp(1.5rem,2.6vh,2.25rem)]" fill="currentColor">
-      <path d="M4 9v6h4l5 5V4L8 9H4z" />
-      <path d="M16.5 12c0-1.77-.77-3.29-2-4.24v8.48c1.23-.95 2-2.47 2-4.24z" opacity="0.9" />
-    </svg>
-  } @else {
-    <svg viewBox="0 0 24 24" class="h-[clamp(1.5rem,2.6vh,2.25rem)] w-[clamp(1.5rem,2.6vh,2.25rem)]" fill="currentColor">
-      <path d="M4 9v6h4l5 5V4L8 9H4z" />
-      <path d="M19 8l-4.5 4.5M14.5 8l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-    </svg>
-  }
-</button>
-  <span>{{ clock() }}</span>
-</div>
+  <div
+    class="flex items-center gap-2.5 border-l border-white/5 px-[clamp(0.625rem,1.2vw,1.25rem)] text-[clamp(11px,0.95vw,14px)] text-white/80"
+  >
+    <button
+      type="button"
+      (click)="sound.alternar()"
+      [attr.aria-label]="sound.habilitado() ? 'Silenciar sons' : 'Ativar sons'"
+      class="flex cursor-pointer h-[clamp(2.25rem,4vh,3.25rem)] w-[clamp(2.25rem,4vh,3.25rem)] items-center justify-center rounded hover:bg-white/10"
+    >
+      @if (sound.habilitado()) {
+        <svg
+          viewBox="0 0 24 24"
+          class="h-[clamp(1.5rem,2.6vh,2.25rem)] w-[clamp(1.5rem,2.6vh,2.25rem)]"
+          fill="currentColor"
+        >
+          <path d="M4 9v6h4l5 5V4L8 9H4z" />
+          <path d="M16.5 12c0-1.77-.77-3.29-2-4.24v8.48c1.23-.95 2-2.47 2-4.24z" opacity="0.9" />
+        </svg>
+      } @else {
+        <svg
+          viewBox="0 0 24 24"
+          class="h-[clamp(1.5rem,2.6vh,2.25rem)] w-[clamp(1.5rem,2.6vh,2.25rem)]"
+          fill="currentColor"
+        >
+          <path d="M4 9v6h4l5 5V4L8 9H4z" />
+          <path
+            d="M19 8l-4.5 4.5M14.5 8l4.5 4.5"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          />
+        </svg>
+      }
+    </button>
+    <span>{{ clock() }}</span>
+  </div>
 </div>

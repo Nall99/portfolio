@@ -1,0 +1,50 @@
+.portfolio-window {
+  border: 1px solid #ffffff30;
+  border-radius: 14px;
+  background: #f5f6f3;
+  box-shadow:
+    0 24px 90px #0007,
+    0 2px 8px #0002;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 112px);
+  transition:
+    opacity 0.15s,
+    scale 0.15s;
+}
+.window-titlebar {
+  height: 44px;
+  padding: 0 14px;
+  background: #213631;
+  border-bottom: 1px solid #ffffff12;
+}
+.window-titlebar button {
+  width: 27px;
+  height: 27px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.window-content {
+  padding: 24px;
+  overscroll-behavior: contain;
+  line-height: 1.65;
+  scrollbar-width: thin;
+  scrollbar-color: #b1c2b5 transparent;
+}
+@media (max-width: 700px) {
+  .portfolio-window {
+    position: fixed !important;
+    left: 12px !important;
+    top: 14px !important;
+    transform: none !important;
+    width: calc(100vw - 24px) !important;
+    height: calc(100dvh - 104px) !important;
+    max-width: none;
+    max-height: none;
+  }
+  .window-content {
+    padding: 20px;
+  }
+  .window-titlebar {
+    cursor: default;
+  }
+}

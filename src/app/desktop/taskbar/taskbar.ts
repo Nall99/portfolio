@@ -8,6 +8,7 @@ import { SoundService } from '../../core/services/sound-service';
   selector: 'app-taskbar',
   imports: [IconGlyph],
   templateUrl: './taskbar.html',
+  styleUrl: './taskbar.css',
 })
 export class Taskbar {
   protected windowService = inject(WindowService);
@@ -36,7 +37,7 @@ export class Taskbar {
 
   toggleStart(): void {
     this.sound.tocar('click');
-    this.isStartOpen.update(v => !v);
+    this.isStartOpen.update((v) => !v);
   }
 
   closeStart(): void {
@@ -46,7 +47,7 @@ export class Taskbar {
 
   onTaskClick(id: WindowId): void {
     this.sound.tocar('click');
-    const win = this.windowService.windows().find(w => w.id === id);
+    const win = this.windowService.windows().find((w) => w.id === id);
     if (!win) return;
 
     if (win.isMinimized) {

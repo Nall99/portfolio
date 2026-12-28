@@ -1,0 +1,72 @@
+.workspace-dock {
+  left: 24px;
+  right: 24px;
+  bottom: 16px;
+  height: 58px !important;
+  border: 1px solid #ffffff16;
+  border-radius: 14px;
+  background: #142321ed;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 12px 40px #0004;
+  padding: 5px;
+  gap: 5px;
+}
+.workspace-dock > button {
+  border: 0;
+  border-radius: 9px;
+  background: #ffffff08;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 500;
+  gap: 11px;
+}
+.workspace-dock > div:first-of-type {
+  gap: 5px;
+}
+.workspace-dock > div:first-of-type > button {
+  border-radius: 8px;
+  background: #ffffff04;
+  border-color: #ffffff0d;
+  font-size: 11px;
+}
+.workspace-dock > div:last-child {
+  font-size: 11px;
+  color: #a3b9b1;
+}
+.start-menu {
+  left: 24px;
+  bottom: 86px !important;
+  border-radius: 14px;
+  background: #172824;
+  border-color: #ffffff20;
+}
+.start-menu li button {
+  width: 100%;
+  text-align: left;
+  font-size: 13px;
+  padding: 12px;
+}
+.start-menu > div {
+  background: #263d32;
+}
+.start-menu img {
+  border-radius: 50%;
+}
+@media (max-width: 700px) {
+  .workspace-dock {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+  }
+  .start-label {
+    display: none;
+  }
+  .workspace-dock > div:last-child {
+    gap: 0;
+    padding: 0 6px;
+  }
+  .start-menu {
+    left: 10px;
+    bottom: 78px !important;
+  }
+}
