@@ -1,15 +1,9 @@
 <button
   type="button"
-  class="workspace-icon"
+  class="desktop-icon"
   [class.is-selected]="selected()"
   (click)="$event.stopPropagation(); abrir()"
 >
-  <span class="workspace-icon-glyph"><app-icon-glyph [key]="iconKey()" /></span>
-  <span>{{
-    label()
-      .replace('.txt', '')
-      .replace('curriculo.pdf', 'Currículo')
-      .replace('Redes sociais', 'Conexões')
-  }}</span>
-  <span class="shortcut-arrow" aria-hidden="true">↗</span>
+  <span class="desktop-icon-glyph"><app-icon-glyph [key]="iconKey()" /></span>
+  <span class="desktop-icon-label">{{ label() }}</span>
 </button>

@@ -1,72 +1,258 @@
 .workspace-dock {
-  left: 24px;
-  right: 24px;
-  bottom: 16px;
-  height: 58px !important;
-  border: 1px solid #ffffff16;
-  border-radius: 14px;
-  background: #142321ed;
-  backdrop-filter: blur(20px);
-  box-shadow: 0 12px 40px #0004;
-  padding: 5px;
-  gap: 5px;
+  position: fixed;
+  z-index: 100;
+  inset: auto 0 0;
+  height: var(--taskbar-h);
+  display: flex;
+  align-items: stretch;
+  background: linear-gradient(#4097fa, #2465df 12%, #245dd7 55%, #1d55c8 90%, #194bb8);
+  box-shadow: inset 0 1px #7bb8ff;
+  font:
+    11px Tahoma,
+    Verdana,
+    sans-serif;
+  color: white;
 }
-.workspace-dock > button {
+.start-button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 19px 2px 10px;
   border: 0;
-  border-radius: 9px;
-  background: #ffffff08;
-  font-style: normal;
-  font-size: 12px;
-  font-weight: 500;
-  gap: 11px;
+  border-radius: 0 13px 13px 0;
+  background: linear-gradient(#79bd79, #368d35 15%, #348c30 50%, #43a039 85%, #286928);
+  box-shadow:
+    inset 1px 2px 3px #d9efaf80,
+    2px 0 4px #103b79;
+  font:
+    bold italic 19px Tahoma,
+    sans-serif;
+  text-shadow: 1px 2px 2px #174b16;
+  cursor: pointer;
 }
-.workspace-dock > div:first-of-type {
-  gap: 5px;
+.start-button:hover {
+  filter: brightness(1.12);
 }
-.workspace-dock > div:first-of-type > button {
-  border-radius: 8px;
-  background: #ffffff04;
-  border-color: #ffffff0d;
-  font-size: 11px;
+.start-active {
+  filter: brightness(0.85);
 }
-.workspace-dock > div:last-child {
-  font-size: 11px;
-  color: #a3b9b1;
+.task-list {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 3px;
+  align-items: center;
+  padding: 3px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.task-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 1 170px;
+  min-width: 72px;
+  height: 25px;
+  padding: 0 8px;
+  border: 1px solid #1650c3;
+  border-radius: 3px;
+  background: #3981ef;
+  box-shadow:
+    inset 1px 1px #72acfa,
+    1px 1px 1px #1648a5;
+  text-align: left;
+  cursor: pointer;
+}
+.task-button > span:first-child {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.task-button > span:last-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.task-button:hover {
+  background: #5395fa;
+}
+.task-active {
+  background: #1753b9;
+  box-shadow: inset 1px 1px 3px #103d91;
+  border-color: #1043a2;
+}
+.system-tray {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 13px 0 9px;
+  background: linear-gradient(#38b7ef, #1198df 15%, #0b91d5 85%, #168bd0);
+  border-left: 1px solid #075bb7;
+  box-shadow: inset 1px 0 #62cbf5;
+  flex: none;
+}
+.system-tray button {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  width: 22px;
+  height: 26px;
+}
+.start-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  background: transparent;
+  cursor: default;
 }
 .start-menu {
-  left: 24px;
-  bottom: 86px !important;
-  border-radius: 14px;
-  background: #172824;
-  border-color: #ffffff20;
+  position: fixed;
+  left: 0;
+  bottom: var(--taskbar-h);
+  z-index: 200;
+  width: 390px;
+  max-width: calc(100vw - 8px);
+  border: 2px solid #1e62ce;
+  border-radius: 7px 7px 0 0;
+  background: white;
+  box-shadow: 3px -2px 12px #0005;
+  font:
+    12px Tahoma,
+    sans-serif;
+  overflow: hidden;
+  color: #152b4e;
 }
-.start-menu li button {
+.start-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  background: linear-gradient(#286dd2, #3488ed);
+  border-top: 2px solid #75acfa;
+  border-bottom: 2px solid #e4b365;
+  color: white;
+  text-shadow: 1px 1px #17488c;
+  font-size: 17px;
+}
+.start-profile img {
+  width: 47px;
+  height: 47px;
+  object-fit: cover;
+  border: 2px solid #dfedff;
+  border-radius: 4px;
+}
+.start-menu-columns {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  min-height: 300px;
+}
+.start-programs {
+  padding: 8px 5px;
+}
+.start-programs > p {
+  font-size: 10px;
+  color: #7c7c7c;
+  padding: 4px 7px 8px;
+}
+.start-programs button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  padding: 9px 6px;
+  width: 100%;
+  cursor: pointer;
+}
+.menu-icon {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+.start-programs small {
+  display: block;
+  font-size: 9px;
+  color: #777;
+  margin-top: 3px;
+}
+.start-programs button:hover,
+.start-places button:hover {
+  background: #2f71cd;
+  color: white;
+}
+.start-programs button:hover small {
+  color: white;
+}
+.start-places {
+  padding: 20px 10px;
+  background: #d3e5fa;
+  border-left: 1px solid #a7c7ee;
+}
+.start-places p {
+  font-size: 10px;
+  color: #547291;
+  margin-top: 5px;
+  line-height: 1.6;
+}
+.start-places hr {
+  border: 0;
+  border-top: 1px solid #a7c7ee;
+  margin: 15px 0;
+}
+.start-places button {
+  display: block;
   width: 100%;
   text-align: left;
-  font-size: 13px;
-  padding: 12px;
+  padding: 10px 4px;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
 }
-.start-menu > div {
-  background: #263d32;
+.start-menu footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: linear-gradient(#3a8bea, #2168d1);
+  color: white;
+  font-size: 11px;
 }
-.start-menu img {
-  border-radius: 50%;
+.start-menu footer > span {
+  opacity: 0.7;
 }
-@media (max-width: 700px) {
-  .workspace-dock {
-    left: 10px;
-    right: 10px;
-    bottom: 10px;
+.start-menu footer button {
+  cursor: pointer;
+}
+.start-menu footer button span {
+  display: inline-grid;
+  place-items: center;
+  background: #d8582b;
+  border: 1px solid #ffd4b9;
+  border-radius: 3px;
+  width: 22px;
+  height: 22px;
+  margin-left: 5px;
+}
+@media (max-width: 600px) {
+  .start-button {
+    padding-right: 12px;
+    font-size: 17px;
   }
-  .start-label {
-    display: none;
+  .task-list {
+    padding-left: 4px;
+    padding-right: 4px;
   }
-  .workspace-dock > div:last-child {
-    gap: 0;
+  .task-button {
+    min-width: 38px;
     padding: 0 6px;
   }
-  .start-menu {
-    left: 10px;
-    bottom: 78px !important;
+  .task-button > span:last-child {
+    display: none;
+  }
+  .task-button > span:first-child {
+    margin: auto;
+  }
+  .system-tray {
+    padding: 0 8px;
+    gap: 5px;
   }
 }

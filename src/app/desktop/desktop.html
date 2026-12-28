@@ -1,49 +1,29 @@
-<main class="desktop-surface" (click)="clearSelection()">
-  <header class="desktop-header">
-    <a class="desktop-brand" href="./" aria-label="Allan Victor, início"
-      ><span class="brand-mark">av.</span
-      ><span>ALLAN VICTOR <small>PERSONAL WORKSPACE</small></span></a
-    >
-    <span class="availability"><span></span> Aberto a oportunidades</span>
-  </header>
-
-  <section class="desktop-intro" aria-labelledby="intro-title">
-    <p class="eyebrow"><span></span> DESENVOLVEDOR FULL-STACK</p>
-    <h1 id="intro-title">Ideias em código.<br />Experiências <em>de verdade.</em></h1>
-    <p class="intro-description">
-      Olá, sou Allan Victor. Construo aplicações que conectam boas ideias a soluções práticas — do
-      back-end à interface.
-    </p>
-    <div class="intro-actions">
-      <button class="primary-action" (click)="windowService.open('projetos')">
-        Explore meus projetos <span aria-hidden="true">↗</span>
-      </button>
-      <button class="secondary-action" (click)="windowService.open('contato')">
-        Vamos conversar <span aria-hidden="true">→</span>
-      </button>
-    </div>
-    <div class="intro-stack">
-      <span>MINHA STACK</span>
-      <p>Angular <i>/</i> Python <i>/</i> Java <i>/</i> TypeScript</p>
-    </div>
-  </section>
-
-  <nav class="desktop-shortcuts" aria-label="Explore o portfólio">
-    <div class="shortcuts-heading"><span>EXPLORE O WORKSPACE</span><span>05 itens</span></div>
-    <div class="shortcuts-grid">
-      @for (win of windowService.windows(); track win.id) {
-        <app-icon
-          [windowId]="win.id"
-          [label]="win.title"
-          [iconKey]="win.icon"
-          [selected]="selectedIcon === win.id"
-          (select)="selectIcon($event)"
-          (open)="windowService.open($event)"
-        />
-      }
-    </div>
+<main
+  class="desktop-surface"
+  (click)="clearSelection()"
+  aria-label="Área de trabalho de Allan Victor"
+>
+  <div class="xp-wallpaper" aria-hidden="true">
+    <div class="cloud cloud-one"></div>
+    <div class="cloud cloud-two"></div>
+    <div class="hill hill-back"></div>
+    <div class="hill hill-front"></div>
+  </div>
+  <nav class="desktop-shortcuts" aria-label="Ícones da área de trabalho">
+    @for (win of windowService.windows(); track win.id) {
+      <app-icon
+        [windowId]="win.id"
+        [label]="win.title"
+        [iconKey]="win.icon"
+        [selected]="selectedIcon === win.id"
+        (select)="selectIcon($event)"
+        (open)="windowService.open($event)"
+      />
+    }
   </nav>
-  <div class="desktop-signature" aria-hidden="true">AV<span>✳</span></div>
+  <div class="desktop-watermark" aria-hidden="true">
+    <span>Allan Victor</span><small>Desenvolvedor Full-Stack · Portfólio pessoal</small>
+  </div>
   @for (win of windowService.openWindows(); track win.id) {
     <app-window [win]="win">
       @switch (win.id) {

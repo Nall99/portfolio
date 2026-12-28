@@ -1,0 +1,87 @@
+.xp-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #050505;
+  color: white;
+  font-family: Tahoma, sans-serif;
+  transition: opacity 0.5s;
+}
+.is-hiding {
+  opacity: 0;
+  pointer-events: none;
+}
+.boot-logo {
+  display: grid;
+  grid-template-columns: repeat(2, 39px);
+  grid-template-rows: repeat(2, 35px);
+  gap: 5px;
+  transform: rotate(-9deg) skewY(4deg);
+  margin-bottom: 20px;
+}
+.boot-logo span:nth-child(1) {
+  background: linear-gradient(135deg, #fbb66f, #dc4921);
+}
+.boot-logo span:nth-child(2) {
+  background: linear-gradient(135deg, #bddb70, #70a627);
+}
+.boot-logo span:nth-child(3) {
+  background: linear-gradient(135deg, #7ec5ed, #2567bb);
+}
+.boot-logo span:nth-child(4) {
+  background: linear-gradient(135deg, #ffe88e, #e8ac22);
+}
+h1 {
+  font-size: 48px;
+  font-weight: bold;
+  letter-spacing: -2px;
+  line-height: 1;
+}
+h1 small {
+  display: block;
+  font-size: 10px;
+  font-weight: normal;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+h1 > span {
+  font-size: 27px;
+  color: #ef8e32;
+  vertical-align: top;
+  margin-left: 3px;
+}
+p {
+  color: #a5a5a5;
+  font-size: 10px;
+  margin-top: 14px;
+}
+.boot-progress {
+  width: 150px;
+  height: 14px;
+  border: 1px solid #969696;
+  border-radius: 3px;
+  padding: 2px;
+  margin-top: 32px;
+  overflow: hidden;
+}
+.boot-progress > div {
+  display: flex;
+  gap: 2px;
+  width: 36px;
+  height: 100%;
+  animation: loadbar 1.5s linear infinite;
+}
+.boot-progress i {
+  width: 10px;
+  background: linear-gradient(#8cafff, #2558d1, #6a93ee);
+}
+footer {
+  position: absolute;
+  bottom: 30px;
+  color: #888;
+  font-size: 10px;
+}

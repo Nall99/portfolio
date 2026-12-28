@@ -1,6 +1,7 @@
 @if (!win().isMinimized) {
   <div
     class="portfolio-window absolute flex flex-col overflow-hidden rounded-lg border border-black/70 bg-window-bg shadow-2xl transition-all duration-150 ease-out"
+    [class.inactive]="!isActive()"
     [class.opacity-0]="!mounted()"
     [class.scale-95]="!mounted()"
     [class.opacity-100]="mounted()"

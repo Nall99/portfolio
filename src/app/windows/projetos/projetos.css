@@ -1,28 +1,27 @@
 .project-grid {
   grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-  gap: 16px;
+  gap: 12px;
 }
 .project-card {
-  border-color: #dce3da;
-  border-radius: 12px;
-  box-shadow: 0 2px 6px #17261d04;
+  border-color: #c4c1b4;
+  border-radius: 2px;
+  box-shadow: none;
 }
 .project-card > div {
-  padding: 16px;
+  padding: 12px;
 }
 .project-card h4 {
-  font-size: 15px;
-  letter-spacing: -0.3px;
+  font-size: 13px;
 }
 .project-card p {
-  font-size: 12px;
-  line-height: 1.7;
+  font-size: 11px;
+  line-height: 1.6;
 }
 .project-card a {
   display: inline-flex;
-  padding: 8px 0 0;
-  color: #35694c;
-  font-size: 12px;
+  padding: 6px 0 0;
+  color: #164da6;
+  font-size: 11px;
 }
 .project-card button:focus-visible {
   outline-offset: -4px;

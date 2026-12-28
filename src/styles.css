@@ -8,16 +8,16 @@
   --color-taskbar-1: #0a0e1c;
   --color-taskbar-2: #141b33;
   --color-taskbar-border: #2a3563;
-  --color-accent: #5ee6c8;
-  --color-accent-dim: #2f9e8a;
+  --color-accent: #b8d3f5;
+  --color-accent-dim: #275faf;
   --color-title-active-1: #2a3568;
   --color-title-active-2: #161b38;
   --color-start-1: #1f7a63;
   --color-start-2: #0e4f3f;
 
-  --font-ui: 'Segoe UI', Tahoma, Verdana, sans-serif;
+  --font-ui: Tahoma, Verdana, 'Segoe UI', sans-serif;
 
-  --color-window-bg: #e9ecf5;
+  --color-window-bg: #ece9d8;
   --color-title-inactive-1: #20233a;
   --color-title-inactive-2: #14161f;
 }
@@ -32,7 +32,7 @@
 }
 
 :root {
-  --taskbar-h: clamp(3.25rem, 6vh, 5rem); /* 52px até 80px */
+  --taskbar-h: 34px;
 }
 
 html,
@@ -40,7 +40,7 @@ body {
   margin: 0;
   min-height: 100%;
   font-family: var(--font-ui);
-  background: #10191e;
+  background: #3687d8;
 }
 * {
   box-sizing: border-box;
@@ -53,17 +53,17 @@ textarea {
 }
 button:focus-visible,
 a:focus-visible {
-  outline: 2px solid #88b68b;
+  outline: 2px solid #164da6;
   outline-offset: 4px;
 }
 input:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #568c70;
+  outline: 2px solid #164da6;
   outline-offset: 2px;
 }
 ::selection {
-  background: #bfdcaa;
-  color: #15251d;
+  background: #2b65c8;
+  color: #fff;
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -74,4 +74,26 @@ textarea:focus-visible {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Emblema compartilhado do tema XP. */
+.xp-mark {
+  display: grid;
+  grid-template-columns: repeat(2, 9px);
+  grid-template-rows: repeat(2, 9px);
+  gap: 2px;
+  transform: skewY(-8deg) rotate(7deg);
+  filter: drop-shadow(1px 1px 1px #0006);
+}
+.xp-mark i:nth-child(1) {
+  background: #ef7841;
+}
+.xp-mark i:nth-child(2) {
+  background: #8bca4b;
+}
+.xp-mark i:nth-child(3) {
+  background: #5caff2;
+}
+.xp-mark i:nth-child(4) {
+  background: #f5d14f;
 }

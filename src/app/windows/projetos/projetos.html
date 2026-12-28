@@ -1,13 +1,11 @@
-<p class="mb-3 text-xs uppercase tracking-wide text-gray-500">
-  UMA SELEÇÃO DO QUE VENHO CONSTRUINDO
-</p>
+<p class="mb-3 text-xs uppercase tracking-wide text-gray-500">C:\ Meus Documentos \ Projetos</p>
 
 <!-- filtros -->
 <div class="mb-4 flex flex-wrap gap-1.5">
   @for (f of filtros; track f.valor) {
     <button
       (click)="selecionarFiltro(f.valor)"
-      class="rounded-full border px-3 py-1 text-[11.5px] font-semibold transition-colors"
+      class="rounded-sm border px-3 py-1 text-[11.5px] font-semibold transition-colors"
       [class.bg-accent]="filtroAtivo() === f.valor"
       [class.border-accent-dim]="filtroAtivo() === f.valor"
       [class.text-[#062421]]="filtroAtivo() === f.valor"

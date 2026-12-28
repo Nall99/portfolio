@@ -1,50 +1,93 @@
 .portfolio-window {
-  border: 1px solid #ffffff30;
-  border-radius: 14px;
-  background: #f5f6f3;
-  box-shadow:
-    0 24px 90px #0007,
-    0 2px 8px #0002;
-  max-width: calc(100vw - 32px);
-  max-height: calc(100dvh - 112px);
+  border: 3px solid #0754e5;
+  border-top-width: 1px;
+  border-radius: 8px 8px 0 0;
+  background: #ece9d8;
+  box-shadow: 3px 5px 14px #0005;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - var(--taskbar-h) - 20px);
   transition:
     opacity 0.15s,
     scale 0.15s;
 }
 .window-titlebar {
-  height: 44px;
-  padding: 0 14px;
-  background: #213631;
-  border-bottom: 1px solid #ffffff12;
+  height: 30px;
+  padding: 0 3px 0 5px;
+  background: linear-gradient(#3594ff 0%, #0866f5 12%, #0050db 65%, #146ef8 94%, #003db9 100%);
+  text-shadow: 1px 1px #00358a;
+  box-shadow:
+    inset 1px 0 #ffffff50,
+    inset -1px 0 #003bad;
+  border-radius: 5px 5px 0 0;
 }
 .window-titlebar button {
-  width: 27px;
-  height: 27px;
-  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 22px;
+  border: 1px solid white;
+  border-radius: 3px;
+  font:
+    bold 14px Tahoma,
+    sans-serif;
+  background: linear-gradient(135deg, #80b0ff, #2167db 55%, #0a46b1);
+  box-shadow:
+    inset 1px 1px #ffffff70,
+    inset -1px -1px #00349c;
   cursor: pointer;
 }
+.window-titlebar button:last-child {
+  background: linear-gradient(135deg, #f8b69c, #e96643 45%, #ca371f);
+  box-shadow:
+    inset 1px 1px #ffd6c4,
+    inset -1px -1px #9a2316;
+  text-shadow: 1px 1px #8c281a;
+}
+.window-titlebar button:hover {
+  filter: brightness(1.17);
+}
+.window-titlebar button:active {
+  filter: brightness(0.85);
+}
+.window-titlebar > div:first-child > span:last-child {
+  font:
+    bold 13px Tahoma,
+    sans-serif;
+}
 .window-content {
-  padding: 24px;
+  padding: 16px;
+  line-height: 1.5;
   overscroll-behavior: contain;
-  line-height: 1.65;
-  scrollbar-width: thin;
-  scrollbar-color: #b1c2b5 transparent;
+  scrollbar-width: auto;
+  scrollbar-color: #c5d5f0 #f1f0e8;
+}
+.portfolio-window.inactive {
+  border-color: #799be0;
+}
+.inactive .window-titlebar {
+  background: linear-gradient(#a8c3ed, #7b9bda 15%, #7896d2 85%, #98b1e4);
+  text-shadow: none;
 }
 @media (max-width: 700px) {
   .portfolio-window {
     position: fixed !important;
-    left: 12px !important;
-    top: 14px !important;
+    left: 6px !important;
+    top: 6px !important;
     transform: none !important;
-    width: calc(100vw - 24px) !important;
-    height: calc(100dvh - 104px) !important;
+    width: calc(100vw - 12px) !important;
+    height: calc(100dvh - var(--taskbar-h) - 12px) !important;
     max-width: none;
     max-height: none;
   }
   .window-content {
-    padding: 20px;
+    padding: 14px;
   }
   .window-titlebar {
+    height: 34px;
     cursor: default;
+  }
+  .window-titlebar button {
+    width: 28px;
+    height: 26px;
   }
 }
